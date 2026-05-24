@@ -19,6 +19,9 @@ export const fetchDeliveriesFromSheet = async (accessToken: string): Promise<Del
   );
 
   if (!response.ok) {
+    if (response.status === 401) {
+      throw new Error('AUTH_EXPIRED');
+    }
     const errText = await response.text();
     throw new Error(`Google Sheets API Hiba: ${response.status} ${response.statusText} - ${errText}`);
   }
@@ -71,6 +74,9 @@ export const updateDeliveryStatusInSheet = async (
   );
 
   if (!response.ok) {
+    if (response.status === 401) {
+      throw new Error('AUTH_EXPIRED');
+    }
     throw new Error('Failed to update status in Google Sheets');
   }
 };

@@ -27,8 +27,13 @@ export const DeliveryProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       const data = await fetchDeliveriesFromSheet(accessToken);
       setDeliveries(data);
     } catch (error: any) {
-      console.error('Hiba az adatok betöltésekor', error);
-      alert('Hiba történt: ' + error.message);
+      if (error.message === 'AUTH_EXPIRED') {
+        alert('A bejelentkezés lejárt. Kérlek, jelentkezz be újra!');
+        logout();
+      } else {
+        console.error('Hiba az adatok betöltésekor', error);
+        alert('Hiba történt: ' + error.message);
+      }
     } finally {
       setLoading(false);
     }
@@ -52,9 +57,14 @@ export const DeliveryProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (delivery && delivery.rowIndex) {
         await updateDeliveryStatusInSheet(accessToken, delivery.rowIndex, status);
       }
-    } catch (error) {
-      console.error('Hiba a státusz frissítésekor', error);
-      alert('Nem sikerült frissíteni a Google táblázatot.');
+    } catch (error: any) {
+      if (error.message === 'AUTH_EXPIRED') {
+        alert('A bejelentkezés lejárt. Kérlek, jelentkezz be újra!');
+        logout();
+      } else {
+        console.error('Hiba a státusz frissítésekor', error);
+        alert('Nem sikerült frissíteni a Google táblázatot.');
+      }
       // Visszaállítás hiba esetén
       loadData();
     }
