@@ -10,6 +10,7 @@ export interface Delivery {
   price: number;
   paymentMethod: 'Készpénz' | 'Bankkártya';
   status: DeliveryStatus;
+  rowIndex?: number;
 }
 
 export interface RefuelEntry {
