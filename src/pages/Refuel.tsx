@@ -4,14 +4,14 @@ import { Fuel, Plus, Calendar } from 'lucide-react';
 import './Refuel.css';
 
 const Refuel: React.FC = () => {
-  const { refuelEntries, addRefuel } = useDelivery();
+  const { refuelEntries, addRefuelEntry } = useDelivery();
   const [amount, setAmount] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const parsedAmount = parseInt(amount.replace(/\D/g, ''), 10);
     if (!isNaN(parsedAmount) && parsedAmount > 0) {
-      addRefuel(parsedAmount);
+      addRefuelEntry({ id: Date.now().toString(), amount: parsedAmount, date: new Date().toISOString() });
       setAmount('');
     }
   };

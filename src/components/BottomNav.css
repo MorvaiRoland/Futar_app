@@ -1,8 +1,7 @@
 .bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
+  left: auto;
+  transform: none;
   width: 100%;
   max-width: 600px;
   display: flex;
@@ -11,8 +10,13 @@
   padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--surface-border);
   z-index: 100;
-  border-top-left-radius: var(--radius-lg);
-  border-top-right-radius: var(--radius-lg);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  background: rgba(18, 18, 20, 0.75);
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
 }
 
 .nav-item {

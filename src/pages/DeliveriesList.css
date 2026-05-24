@@ -1,18 +1,59 @@
 .deliveries-page {
-  padding-bottom: 20px;
+  animation: fadeIn 0.3s ease;
 }
 
 .page-header {
-  margin-bottom: 24px;
+  margin-bottom: 2rem;
+  padding-top: 1rem;
+}
+
+.page-header h1 {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
 }
 
 .section-title {
-  margin-top: 32px;
-  margin-bottom: 16px;
-  font-size: 16px;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 2.5rem 0 1.5rem 0;
   color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+}
+
+.controls-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+}
+
+.search-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 16px;
+  outline: none;
+}
+
+.search-bar input::placeholder {
+  color: var(--text-secondary);
+}
+
+.route-all-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
 }
 
 .delivery-list {
@@ -22,71 +63,124 @@
 }
 
 .delivery-card {
-  padding: 16px;
-  border-radius: var(--radius-lg);
+  padding: 20px;
   cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.delivery-card:active {
-  transform: scale(0.98);
+  border-radius: var(--radius-xl);
 }
 
 .card-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
+  align-items: flex-start;
+  margin-bottom: 16px;
 }
 
-.card-header h2 {
-  margin: 0;
+.header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.header-text h2 {
+  font-size: 22px;
+  line-height: 1.2;
 }
 
 .price {
-  font-weight: 700;
-  color: var(--primary);
   font-size: 18px;
+  font-weight: 800;
+  color: var(--primary);
+  text-shadow: 0 0 20px rgba(10, 132, 255, 0.4);
 }
 
 .card-body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 .info-row {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 14px;
 }
 
-.info-row svg {
-  flex-shrink: 0;
-  margin-top: 2px;
+.info-text {
+  font-size: 16px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .card-footer {
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--surface-border-strong);
 }
 
 .badge {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: var(--radius-xl);
-  font-size: 12px;
-  font-weight: 500;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
-.opacity-70 {
-  opacity: 0.7;
+.badge-cash {
+  color: var(--success);
+  background: var(--success-bg);
+  border-color: rgba(50, 215, 75, 0.3);
 }
 
-.text-success { color: var(--success); }
-.text-error { color: var(--error); }
+.badge-card {
+  color: var(--primary);
+  background: var(--primary-bg);
+  border-color: rgba(10, 132, 255, 0.3);
+}
+
+.status-delivered {
+  border-left: 4px solid var(--success);
+}
+
+.status-failed {
+  border-left: 4px solid var(--error);
+}
+
+.opacity-70 { opacity: 0.6; }
+
+/* Skeleton Loaders */
+.skeleton-card {
+  pointer-events: none;
+}
+
+.skeleton-anim {
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.05) 75%);
+  background-size: 400% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.skeleton-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.skeleton-title { width: 140px; height: 28px; }
+.skeleton-price { width: 90px; height: 22px; }
+.skeleton-body { display: flex; flex-direction: column; gap: 14px; }
+.skeleton-text { width: 85%; height: 18px; }
+.skeleton-text.short { width: 55%; }
+.skeleton-badges { display: flex; gap: 12px; margin-top: 8px; }
+.skeleton-badge { width: 100px; height: 34px; border-radius: 100px; }
